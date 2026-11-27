@@ -1,0 +1,4 @@
+dist/
+private/
+package-lock.json
+CLAUDE.md
