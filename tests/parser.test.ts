@@ -267,51 +267,69 @@ describe('unknown formats', () => {
   });
 });
 
-describe('extractChatText (.zip)', () => {
+describe('extractChatText (.zip, streamed)', () => {
   const chat = fixture('android-24h.txt');
   const media = new Uint8Array([0xff, 0xd8, 0xff]);
-  const reason = (fn: () => unknown) => {
-    try {
-      fn();
-    } catch (e) {
-      return e instanceof UnknownFormatError ? e.reason : 'other';
-    }
-    return 'none';
-  };
+  // Chunks as small as a real file stream would deliver, so entries straddle chunk edges.
+  const stream = (bytes: Uint8Array, chunk = 64) =>
+    new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (let i = 0; i < bytes.length; i += chunk) controller.enqueue(bytes.slice(i, i + chunk));
+        controller.close();
+      },
+    });
+  const extract = (bytes: Uint8Array) => extractChatText(stream(bytes));
+  const reason = (promise: Promise<unknown>) =>
+    promise.then(
+      () => 'none',
+      (e: unknown) => (e instanceof UnknownFormatError ? e.reason : 'other'),
+    );
 
-  it('finds _chat.txt in an iOS export', () => {
+  it('finds _chat.txt in an iOS export', async () => {
     const zip = zipSync({ '_chat.txt': strToU8(chat), '00000042-PHOTO.jpg': media });
-    expect(extractChatText(zip)).toBe(chat);
+    expect(await extract(zip)).toBe(chat);
   });
 
   it.each(['WhatsApp Chat with Weekend Crew.txt', 'Chat WhatsApp con Calcetto.txt'])(
     'finds %s in an Android export, ignoring other .txt files',
-    (name) => {
+    async (name) => {
       const zip = zipSync({ [name]: strToU8(chat), 'notes.txt': strToU8('x'), 'IMG.jpg': media });
-      expect(extractChatText(zip)).toBe(chat);
+      expect(await extract(zip)).toBe(chat);
     },
   );
 
-  it('finds chat.txt in a WhatsApp Web export, next to chat.md and other .txt files', () => {
+  it('finds chat.txt in a WhatsApp Web export, next to chat.md and other .txt files', async () => {
     const zip = zipSync({
       'chat.txt': strToU8(chat),
       'chat.md': strToU8('# x'),
       'notes.txt': strToU8('x'),
     });
-    expect(extractChatText(zip)).toBe(chat);
+    expect(await extract(zip)).toBe(chat);
   });
 
-  it('ignores macOS resource forks', () => {
+  it('ignores macOS resource forks', async () => {
     const zip = zipSync({ '__MACOSX/._chat.txt': strToU8('junk'), '_chat.txt': strToU8(chat) });
-    expect(extractChatText(zip)).toBe(chat);
+    expect(await extract(zip)).toBe(chat);
   });
 
-  it('rejects a zip without a chat', () => {
-    expect(reason(() => extractChatText(zipSync({ 'IMG.jpg': media })))).toBe('no-chat-in-zip');
+  it('streams past large media without inflating it', async () => {
+    // A video before the chat, as in exports "with media": it must be skipped, not decoded.
+    const video = new Uint8Array(3_000_000).map((_, i) => (i * 31) % 251);
+    const zip = zipSync({ 'VID-001.mp4': video, '_chat.txt': strToU8(chat) });
+    expect(await extractChatText(stream(zip, 1 << 16))).toBe(chat);
   });
 
-  it('rejects bytes that are not a zip', () => {
-    expect(reason(() => extractChatText(strToU8(chat)))).toBe('invalid-zip');
+  it('rejects a zip without a chat', async () => {
+    expect(await reason(extract(zipSync({ 'IMG.jpg': media })))).toBe('no-chat-in-zip');
+  });
+
+  it('rejects bytes that are not a zip', async () => {
+    expect(await reason(extract(strToU8(chat)))).toBe('invalid-zip');
+  });
+
+  it('rejects a truncated zip', async () => {
+    const zip = zipSync({ '_chat.txt': strToU8(chat.repeat(50)) });
+    expect(await reason(extract(zip.slice(0, zip.length / 2)))).toBe('invalid-zip');
   });
 });
 

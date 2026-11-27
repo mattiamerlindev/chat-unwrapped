@@ -102,7 +102,6 @@ const pages = [
   { lang: 'en', loc: `${SITE.origin}/` },
   { lang: 'it', loc: `${SITE.origin}/it/` },
 ];
-const today = new Date().toISOString().slice(0, 10);
 const alternates = [
   ...pages.map((p) => `<xhtml:link rel="alternate" hreflang="${p.lang}" href="${p.loc}"/>`),
   `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE.origin}/"/>`,
@@ -113,7 +112,6 @@ ${pages
   .map(
     (p) => `  <url>
     <loc>${p.loc}</loc>
-    <lastmod>${today}</lastmod>
     ${alternates}
   </url>`,
   )

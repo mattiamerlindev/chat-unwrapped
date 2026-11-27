@@ -1,5 +1,6 @@
 import { env, pipeline, type TextClassificationOutput } from '@huggingface/transformers';
-import { extractChatText, parseChat } from '../parser';
+import { parseChat } from '../parser';
+import { readChat } from '../worker/analyze';
 import { aggregateMood, sampleMessages, type Scores } from './compute';
 import type { MoodEvent } from './index';
 import manifest from './manifest.json';
@@ -26,12 +27,10 @@ if (onnx.wasm) {
 }
 
 const BATCH = 16;
-const isZip = (b: Uint8Array) => b[0] === 0x50 && b[1] === 0x4b;
 
 scope.onmessage = async (event: MessageEvent<File>) => {
   try {
-    const bytes = new Uint8Array(await event.data.arrayBuffer());
-    const chat = parseChat(isZip(bytes) ? extractChatText(bytes) : new TextDecoder().decode(bytes));
+    const chat = parseChat(await readChat(event.data));
     const samples = sampleMessages(chat.messages);
 
     // Bytes per file, so the progress bar covers the whole download, not one file at a time.

@@ -1,5 +1,5 @@
 export { cardFileName, cardModel } from './model';
-export { CARD_HEIGHT, CARD_WIDTH, renderCard } from './render';
+export { renderCard } from './render';
 
 const probe = () => new File([], 'card.png', { type: 'image/png' });
 

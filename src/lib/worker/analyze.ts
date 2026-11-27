@@ -1,13 +1,15 @@
 import { computeAwards } from '../awards';
-import { chatName, extractChatText, parseChat } from '../parser';
+import { chatName, extractChatText, isZip, parseChat } from '../parser';
 import { computeStats } from '../stats';
 import type { Analysis } from './index';
 
-// Local file header signature "PK\x03\x04".
-const isZip = (b: Uint8Array) => b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04;
+/** The export's text, from a .txt or a .zip. Only the first bytes decide which, not the name. */
+export async function readChat(file: Blob): Promise<string> {
+  const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+  return isZip(head) ? extractChatText(file.stream()) : file.text();
+}
 
-export function analyze(bytes: Uint8Array, fileName: string): Analysis {
-  const text = isZip(bytes) ? extractChatText(bytes) : new TextDecoder().decode(bytes);
+export function analyze(text: string, fileName: string): Analysis {
   const stats = computeStats(parseChat(text));
   return { stats, awards: computeAwards(stats), name: chatName(fileName) };
 }

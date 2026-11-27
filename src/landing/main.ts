@@ -22,20 +22,26 @@ function setStatus(key: string | null, isError = false) {
   status.classList.toggle('error', isError);
 }
 
+// True while a chat is being read or its story is on screen: one story at a time.
 let busy = false;
 
 async function open(file: File | undefined) {
   if (!file || busy) return;
   busy = true;
+  // Cleared right away: picking the same file again (say, after an error) must fire "change".
+  if (input) input.value = '';
   setStatus('reading');
   const [result, story] = await Promise.all([
     analyzeFile(file),
     import('../story').catch(() => null),
   ]);
-  busy = false;
-  if (!result.ok) return setStatus(result.reason, true);
-  if (!story) return setStatus('unexpected', true);
-  if (result.analysis.stats.totalMessages === 0) return setStatus('empty', true);
+  const fail = (key: string) => {
+    busy = false;
+    setStatus(key, true);
+  };
+  if (!result.ok) return fail(result.reason);
+  if (!story) return fail('unexpected');
+  if (result.analysis.stats.totalMessages === 0) return fail('empty');
 
   setStatus(null);
   if (main) main.inert = true;
@@ -45,12 +51,10 @@ async function open(file: File | undefined) {
     file,
     mood: mood?.checked ?? false,
     onclose: () => {
+      busy = false;
       if (main) main.inert = false;
       document.body.classList.remove('story-open');
-      if (input) {
-        input.value = '';
-        input.focus();
-      }
+      input?.focus();
     },
   });
 }
