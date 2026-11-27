@@ -28,3 +28,19 @@ describe('Vercel headers', () => {
     expect(header?.value).toBe(`${CSP}; frame-ancestors 'none'`);
   });
 });
+
+describe('www redirect', () => {
+  it('sends every www path to the apex, including / and paths with a trailing slash', () => {
+    const [rule] = vercel.redirects;
+    expect(rule).toMatchObject({
+      source: '/(.*)',
+      destination: 'https://chatunwrapped.com/$1',
+      permanent: true,
+    });
+    // Same matching Vercel applies to a regex source: the whole path after the first slash.
+    const match = (path: string) => new RegExp(`^${rule?.source}$`).exec(path)?.[1];
+    expect(match('/')).toBe('');
+    expect(match('/it/')).toBe('it/');
+    expect(match('/og/en.png')).toBe('og/en.png');
+  });
+});

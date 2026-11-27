@@ -7,14 +7,14 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.chatunwrapped.com"
         }
       ],
-      "destination": "https://chatunwrapped.com/:path*",
+      "destination": "https://chatunwrapped.com/$1",
       "permanent": true
     }
   ],
