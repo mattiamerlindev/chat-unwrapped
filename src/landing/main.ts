@@ -10,7 +10,6 @@ const input = document.querySelector<HTMLInputElement>('#chat-file');
 const mood = document.querySelector<HTMLInputElement>('#mood');
 const status = document.querySelector<HTMLElement>('#status');
 const messages = document.querySelector<HTMLTemplateElement>('#status-messages');
-const main = document.querySelector<HTMLElement>('main');
 
 // Status texts live in the page's HTML, in its language, so no dictionary ships with this script.
 const message = (key: string) =>
@@ -24,6 +23,7 @@ function setStatus(key: string | null, isError = false) {
 
 // True while a chat is being read or its story is on screen: one story at a time.
 let busy = false;
+const RELOAD_KEY = 'cu.reloaded-for-update';
 
 async function open(file: File | undefined) {
   if (!file || busy) return;
@@ -39,12 +39,33 @@ async function open(file: File | undefined) {
     busy = false;
     setStatus(key, true);
   };
+  // A deploy replaces the hashed story and worker files: a page opened before it can no longer
+  // load them. Reloading once fetches the new version; the flag stops a loop on real failures.
+  if (!story || (!result.ok && result.reason === 'unexpected')) {
+    let reloaded = true;
+    try {
+      reloaded = sessionStorage.getItem(RELOAD_KEY) === '1';
+      sessionStorage.setItem(RELOAD_KEY, '1');
+    } catch {
+      // Without storage, never reload automatically.
+    }
+    if (!reloaded) return location.reload();
+  }
   if (!result.ok) return fail(result.reason);
   if (!story) return fail('unexpected');
   if (result.analysis.stats.totalMessages === 0) return fail('empty');
 
+  try {
+    sessionStorage.removeItem(RELOAD_KEY);
+  } catch {
+    // Nothing to clear.
+  }
   setStatus(null);
-  if (main) main.inert = true;
+  // The whole landing (banner, header, main, footer) goes inert: the story is a modal.
+  const landing = [...document.body.children].filter(
+    (el): el is HTMLElement => el instanceof HTMLElement,
+  );
+  for (const el of landing) el.inert = true;
   document.body.classList.add('story-open');
   story.openStory({
     analysis: result.analysis,
@@ -52,7 +73,7 @@ async function open(file: File | undefined) {
     mood: mood?.checked ?? false,
     onclose: () => {
       busy = false;
-      if (main) main.inert = false;
+      for (const el of landing) el.inert = false;
       document.body.classList.remove('story-open');
       input?.focus();
     },

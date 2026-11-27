@@ -4,6 +4,6 @@ export const SITE = {
   origin: 'https://chatunwrapped.com',
   host: 'chatunwrapped.com',
   repo: 'https://github.com/mattiamerlindev/chat-unwrapped',
-  author: { name: 'Mattia', url: 'https://github.com/mattiamerlindev' },
+  author: { name: 'Mattia Merlin', url: 'https://mattiamerlin.com' },
   themeColor: '#3a1c71',
 } as const;

@@ -342,6 +342,8 @@
   .story {
     position: fixed;
     inset: 0;
+    /* Above everything on the landing page it is opened from. */
+    z-index: 10;
     display: grid;
     place-items: center;
     background: var(--night);

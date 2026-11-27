@@ -13,7 +13,7 @@
 
 - Supported exports: Android, iPhone, WhatsApp Web and WhatsApp Desktop, in English and Italian, with 12- or 24-hour clocks.
 - Privacy: the site is static files only. A Content Security Policy limits network requests to the site's own origin, and there are no analytics or trackers.
-- Optional mood analysis: when the user opts in, a multilingual sentiment model (about 153 MB) is downloaded from the same site once and runs on the device.
+- Optional mood analysis: when the user opts in, a multilingual sentiment model is downloaded once from the same site and runs on the device. The landing page states its exact size.
 - Open source, MIT licensed.
 - Not affiliated with WhatsApp, Meta or Spotify.
 
