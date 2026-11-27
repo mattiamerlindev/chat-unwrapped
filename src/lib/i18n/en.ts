@@ -1,19 +1,5 @@
 export const en = {
-  'app.title': 'Group Chat Unwrapped',
-  'lang.switch': 'Italiano',
-  'drop.title': 'Drop your WhatsApp export',
-  'drop.hint':
-    'In WhatsApp, open a chat and choose Export chat (without media is fine). Drop the .zip or .txt here.',
-  'drop.choose': 'Choose a file',
-  'drop.privacy': 'Everything happens in your browser. Your chat never leaves this device.',
-  'drop.reading': 'Reading your chat…',
-  'error.unrecognized-text':
-    'This file is not a WhatsApp chat export. Export the chat again and drop the .txt or .zip.',
-  'error.invalid-zip': 'This .zip is damaged or incomplete. Export the chat again and retry.',
-  'error.no-chat-in-zip':
-    'This .zip has no chat inside. Drop the .zip WhatsApp created, unchanged.',
-  'error.unexpected': 'Something went wrong while reading this file. Try exporting the chat again.',
-  'error.empty': 'This chat has no messages from people yet.',
+  'app.title': 'Chat Unwrapped',
   'story.pause': 'Pause',
   'story.play': 'Play',
   'story.position': 'Slide {i} of {n}',
@@ -56,9 +42,6 @@ export const en = {
   'card.others': '+{n} more',
   'card.awards': 'Awards',
   'card.footer': 'Make yours at {url}',
-  'mood.toggle': 'Also read everyone’s mood',
-  'mood.toggleHint':
-    'Downloads a {size} AI model the first time. It runs on this device: your messages never leave it.',
   'mood.title': 'The mood of the group',
   'mood.downloading': 'Downloading the mood model… {p}',
   'mood.reading': 'Reading the messages… {p}',

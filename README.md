@@ -1,8 +1,8 @@
-# Group Chat Unwrapped
+# Chat Unwrapped
 
 Turn a WhatsApp group chat export into an animated, swipeable story: who talks the most, when the group comes alive, the busiest day, the group's most used (and dirtiest) words, everyone's favourite words and emoji, who replies fastest, who gets left on read, and a round of playful awards. It ends with a 1080×1920 card ready to share.
 
-Everything runs in your browser. Your chat is never uploaded anywhere.
+Everything runs in your browser. Your chat is never uploaded anywhere. Try it at **[chatunwrapped.com](https://chatunwrapped.com)** ([in italiano](https://chatunwrapped.com/it/)).
 
 <p align="center">
   <img src="docs/demo.gif" alt="The story playing on a phone: group name, message count, leaderboard, awards and the share card" width="320" />
@@ -34,7 +34,7 @@ Chats exported from WhatsApp Web work too. Both English and Italian exports are 
 
 ## Privacy
 
-Group Chat Unwrapped has no backend. The page is static files, and parsing, statistics and the share image all happen on your device:
+Chat Unwrapped has no backend. The page is static files, and parsing, statistics and the share image all happen on your device:
 
 - There are no analytics, no tracking, no external fonts and no CDNs.
 - The production build ships a Content Security Policy with `connect-src 'self'`, so the browser itself refuses to send data to any other server.
@@ -49,7 +49,7 @@ Group Chat Unwrapped has no backend. The page is static files, and parsing, stat
 
 ## Run it locally
 
-Requires Node.js 22 or later. The first `npm run dev` or `npm run build` downloads the mood model (~136 MB) into `public/models/` from a pinned revision and checks every file's SHA-256. Later runs reuse it.
+Requires Node.js 24, whose built-in TypeScript support runs the build scripts. Before `dev` and `build`, two scripts prepare `public/`: one downloads the mood model (~136 MB) from a pinned revision and checks every file's SHA-256 (later runs reuse it), the other renders the Open Graph images, icons and `sitemap.xml`.
 
 ```sh
 npm install
@@ -63,12 +63,15 @@ npm run preview  # serve the production build
 ## Architecture
 
 ```
-file drop ──▶ Web Worker ──────────────────────────────▶ main thread
-              unzip (fflate)                            story player + slides
-              parser  → ChatMessage[]                   (Svelte transitions, GSAP)
-              stats   → per-person and group stats             │
-              awards  → winners                                ▼
-                                                        share card (Canvas 2D → PNG)
+/ and /it/  static HTML landing pages, written at build time (src/landing)
+   │        ~3 KB of JS: file picker, drag and drop, language hint
+   ▼ a chat is chosen
+Web Worker ─────────────────────────────────▶ main thread (lazy-loaded)
+unzip (fflate)                               story player + slides
+parser  → ChatMessage[]                      (Svelte transitions, GSAP)
+stats   → per-person and group stats                │
+awards  → winners                                   ▼
+                                             share card (Canvas 2D → PNG)
 ```
 
 | Folder           | What it does                                                                                                                      |
@@ -93,7 +96,7 @@ The thresholds live in [`src/lib/stats/constants.ts`](src/lib/stats/constants.ts
 
 ## Deploying
 
-The site is a static build. [`vercel.json`](vercel.json) sets the build, long-lived caching for hashed assets and security headers, including the same Content Security Policy as the built page plus `frame-ancestors 'none'`. Any static host works: serve `dist/`.
+The site is a static build. [`vercel.json`](vercel.json) sets the build, long-lived caching for hashed assets and security headers, including the same Content Security Policy as the built page plus `frame-ancestors 'none'`. It also sets clean URLs, a 308 redirect from www to the apex domain and HSTS. Any static host works: serve `dist/`.
 
 ## License
 

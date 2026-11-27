@@ -1,2 +1,7 @@
 User-agent: *
 Allow: /
+# The optional mood model and its runtime are large binaries with nothing to index.
+Disallow: /models/
+Disallow: /ort/
+
+Sitemap: https://chatunwrapped.com/sitemap.xml

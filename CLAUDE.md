@@ -1,4 +1,6 @@
-# groupchat-unwrapped
+# Chat Unwrapped
+
+Production domain: https://chatunwrapped.com
 
 A "year in review" story for WhatsApp group chats. The user drops a chat export, the app parses it and plays an animated, swipeable story of stats and playful awards, then exports a shareable 9:16 card.
 
@@ -10,12 +12,15 @@ A "year in review" story for WhatsApp group chats. The user drops a chat export,
 - **Public repo quality.** Everything (code, comments, commits, docs) in English. Comments only where the *why* is not obvious. No dead code, no TODO dumps.
 - **Never commit real chats.** Fixtures are synthetic. `private/` is gitignored for local testing with real exports.
 - **Original visual identity.** Inspired by year-in-review stories, but no Spotify name, logo, fonts or assets anywhere in the UI or repo.
+- **Trademarks.** "WhatsApp" may appear only descriptively in text ("works with WhatsApp chat exports"), never in the product name, logo or as a brand element, and never the WhatsApp logo. Footer states the project is not affiliated with WhatsApp, Meta or Spotify.
+- **SEO-first landing.** Landing content is static, crawlable HTML in each language (`/` and `/it/`), rendered at build time from `src/landing/content.ts`. The story app is lazy-loaded only after a file is chosen, so the landing stays light (under 30 KB of JS gzipped).
 
 ## Stack
 
 - Vite + Svelte 5 (runes) + TypeScript (`strict: true`)
 - GSAP for in-slide choreography (split text, timelines, counters); Svelte transitions for slide-to-slide
 - fflate to unzip `.zip` exports in the browser
+- @resvg/resvg-js (dev only) to render the Open Graph images and icons at build time
 - @huggingface/transformers for the opt-in mood model, loaded only in its own worker
 - Vitest for unit tests
 - ESLint + Prettier
@@ -27,7 +32,11 @@ Keep dependencies minimal. Ask before adding anything not listed here.
 ## Structure
 
 ```
+site.config.ts     # site name, domain, repository and author
+scripts/           # build-time: mood model fetch, OG images, icons, sitemap
 src/
+  landing/         # static landing pages: content per language, HTML renderer, tiny entry script
+  story.ts         # lazy entry: mounts the story over the landing after a file is chosen
   lib/
     parser/      # format detection + parsing into ChatMessage[]; pure, no DOM
     stats/       # pure functions: ChatMessage[] -> stats objects
@@ -36,9 +45,8 @@ src/
     mood/        # opt-in sentiment model: sampling, worker, per-member mood
     slides/      # one Svelte component per slide + shared slide primitives
     share/       # Canvas 2D renderer for the 1080x1920 PNG card
-    i18n/        # en + it dictionaries, tiny t() helper, no library
-  App.svelte
-  main.ts
+    i18n/        # en + it dictionaries for the story, tiny t() helper, no library
+  StoryShell.svelte
 tests/
   fixtures/      # synthetic exports covering every supported format
 private/         # gitignored, local real exports only
@@ -75,11 +83,11 @@ Keep thresholds as named constants in one file.
 
 ## UX
 
-- Single page: drop zone -> processing -> story -> share card.
+- Landing page per language (drop zone above the fold) -> processing -> story -> share card.
 - Story: full-screen, tap right/left or arrow keys to navigate, auto-advance with a progress bar per slide, pause on hold.
 - Mobile-first, works offline once loaded.
 - Respect `prefers-reduced-motion`.
-- UI language follows the browser (it/en), switchable.
+- Language follows the page (`/` English, `/it/` Italian), with a language switcher link. A different browser language only shows a dismissible suggestion, never a redirect.
 
 ## Commands
 

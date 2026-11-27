@@ -1,23 +1,7 @@
 import type { MessageKey } from './en';
 
 export const it: Record<MessageKey, string> = {
-  'app.title': 'Group Chat Unwrapped',
-  'lang.switch': 'English',
-  'drop.title': 'Trascina qui il tuo export di WhatsApp',
-  'drop.hint':
-    'In WhatsApp apri una chat e scegli Esporta chat (va bene anche senza media). Trascina qui lo .zip o il .txt.',
-  'drop.choose': 'Scegli un file',
-  'drop.privacy': 'Tutto avviene nel tuo browser. La chat non lascia mai questo dispositivo.',
-  'drop.reading': 'Sto leggendo la chat…',
-  'error.unrecognized-text':
-    'Questo file non è un export di WhatsApp. Esporta di nuovo la chat e trascina il .txt o lo .zip.',
-  'error.invalid-zip':
-    'Questo .zip è danneggiato o incompleto. Esporta di nuovo la chat e riprova.',
-  'error.no-chat-in-zip':
-    'In questo .zip non c’è nessuna chat. Trascina lo .zip creato da WhatsApp, senza modificarlo.',
-  'error.unexpected':
-    'Qualcosa è andato storto durante la lettura. Prova a esportare di nuovo la chat.',
-  'error.empty': 'In questa chat non ci sono ancora messaggi scritti da persone.',
+  'app.title': 'Chat Unwrapped',
   'story.pause': 'Pausa',
   'story.play': 'Riproduci',
   'story.position': 'Slide {i} di {n}',
@@ -60,9 +44,6 @@ export const it: Record<MessageKey, string> = {
   'card.others': '+{n} altri',
   'card.awards': 'Premi',
   'card.footer': 'Crea il tuo su {url}',
-  'mood.toggle': 'Analizza anche l’umore di ognuno',
-  'mood.toggleHint':
-    'Scarica un modello di IA da {size} la prima volta. Gira su questo dispositivo: i messaggi non lo lasciano mai.',
   'mood.title': 'L’umore del gruppo',
   'mood.downloading': 'Scarico il modello dell’umore… {p}',
   'mood.reading': 'Leggo i messaggi… {p}',

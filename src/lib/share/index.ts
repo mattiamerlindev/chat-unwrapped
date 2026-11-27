@@ -1,4 +1,4 @@
-export { cardFileName, cardModel, REPO_URL } from './model';
+export { cardFileName, cardModel } from './model';
 export { CARD_HEIGHT, CARD_WIDTH, renderCard } from './render';
 
 const probe = () => new File([], 'card.png', { type: 'image/png' });

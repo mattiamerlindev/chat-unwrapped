@@ -1,12 +1,13 @@
 {
-  "name": "groupchat-unwrapped",
+  "name": "chat-unwrapped",
   "version": "0.0.0",
   "description": "A year-in-review story for WhatsApp group chats, fully client-side.",
   "scripts": {
     "fetch-model": "node scripts/fetch-model.mjs",
-    "predev": "npm run fetch-model",
+    "site-assets": "node scripts/site-assets.ts",
+    "predev": "npm run fetch-model && npm run site-assets",
     "dev": "vite",
-    "prebuild": "npm run fetch-model",
+    "prebuild": "npm run fetch-model && npm run site-assets",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -17,6 +18,7 @@
   "type": "module",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tsconfig/svelte": "^5.0.9",
     "eslint": "^10.15.0",

@@ -1,0 +1,551 @@
+/* Landing pages: grape hero with the drop zone, then long-form sections on paper. */
+
+body {
+  line-height: 1.55;
+  font-size: 1.0625rem;
+}
+
+body.story-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.08em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.section :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--sky);
+}
+
+/* Language suggestion */
+
+.lang-hint {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 3.25rem 0.5rem 1rem;
+  background: var(--butter);
+  color: var(--night);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.lang-hint[hidden] {
+  display: none;
+}
+
+.lang-hint a {
+  font-weight: 700;
+}
+
+.lang-hint-close {
+  position: absolute;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.lang-hint-close svg {
+  width: 18px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+
+/* Header */
+
+.site-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 750;
+  font-size: 1.1rem;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 1.75rem;
+  fill: var(--tangerine);
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  /* Solid background: the hero bubble can sit right behind the switcher. */
+  background: var(--grape);
+  font-weight: 650;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  /* The bubble bleeds off the right edge but must not make the page scroll sideways. */
+  overflow-x: clip;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.hero-bubble {
+  position: absolute;
+  top: -7rem;
+  right: -9rem;
+  width: min(34rem, 88vw);
+  fill: var(--tangerine);
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dragging .hero-bubble {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.hero-copy {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 38rem;
+  padding-top: clamp(4rem, 14vw, 9rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 36ch;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.drop {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-top: 0.5rem;
+}
+
+.choose {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 1.75rem;
+  border-radius: 999px 999px 999px 8px;
+  background: var(--butter);
+  color: var(--night);
+  font-size: 1.15rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.choose:hover {
+  transform: translateY(-2px);
+}
+
+.choose:focus-within {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.choose input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.drop-hint,
+.hero-privacy {
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--paper) 82%, var(--grape));
+}
+
+.mood {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  max-width: 40ch;
+  cursor: pointer;
+}
+
+.mood span {
+  display: grid;
+  gap: 0.15rem;
+  line-height: 1.35;
+}
+
+.mood small {
+  font-size: 0.92rem;
+  color: color-mix(in srgb, var(--paper) 82%, var(--grape));
+}
+
+.mood input {
+  position: relative;
+  width: 3.1rem;
+  height: 1.8rem;
+  margin: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 30%, var(--grape));
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.mood input::before {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mood input:checked {
+  background: var(--mint);
+}
+
+.mood input:checked::before {
+  transform: translateX(1.3rem);
+  background: var(--night);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status {
+  font-weight: 700;
+}
+
+.status.error {
+  max-width: 40ch;
+  padding: 0.8rem 1rem;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--pink);
+  color: var(--night);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Long-form sections */
+
+main > .section {
+  background: var(--paper);
+  color: var(--night);
+}
+
+.section {
+  padding: 4.5rem max(1.25rem, calc((100% - 52rem) / 2));
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+.section h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.section h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.section p {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+}
+
+.section-lead {
+  font-size: 1.2rem;
+}
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.25rem 4.25rem;
+  border-radius: 24px 24px 24px 6px;
+  background: color-mix(in srgb, var(--grape) 7%, var(--paper));
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 1.1rem;
+  left: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--grape);
+  color: var(--paper);
+  font-weight: 800;
+}
+
+.steps h3 {
+  margin: 0 0 0.25rem;
+}
+
+.steps p {
+  margin: 0;
+}
+
+/* Preview: miniature slides in the story's own colours. */
+
+.cards {
+  display: grid;
+  /* Two miniatures side by side even on phones, four in a row on wide screens. */
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 42%), 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  aspect-ratio: 9 / 13;
+  padding: 1.1rem;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.card:nth-child(1) {
+  background: var(--butter);
+}
+
+.card:nth-child(2) {
+  background: var(--mint);
+}
+
+.card:nth-child(3) {
+  background: var(--tangerine);
+}
+
+.card:nth-child(4) {
+  background: var(--pink);
+}
+
+.section .card p {
+  margin: 0;
+}
+
+.card-label {
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.card-value {
+  font-size: clamp(1.7rem, 7vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  overflow-wrap: normal;
+}
+
+.card-note {
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.awards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.awards li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1rem 1.1rem;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--grape);
+  color: var(--paper);
+}
+
+.awards strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.awards span {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.example {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--night) 72%, var(--paper));
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0 2rem;
+  margin-bottom: 1rem;
+}
+
+.numbered {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.numbered li {
+  margin-bottom: 0.4rem;
+  padding-left: 0.25rem;
+}
+
+/* FAQ */
+
+.faq {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.faq details {
+  border-radius: 18px 18px 18px 6px;
+  background: color-mix(in srgb, var(--grape) 7%, var(--paper));
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '+';
+  flex: none;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq summary h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.faq details p {
+  margin: 0;
+  padding: 0 1.25rem 1.25rem;
+}
+
+/* Footer */
+
+.site-footer {
+  display: grid;
+  gap: 0.75rem;
+  padding: 2.5rem max(1.25rem, calc((100% - 52rem) / 2)) 3rem;
+  font-size: 0.95rem;
+}
+
+.site-footer p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.disclaimer {
+  max-width: 62ch;
+  color: color-mix(in srgb, var(--paper) 82%, var(--grape));
+}
+
+@media (min-width: 60rem) {
+  .hero-bubble {
+    top: -4rem;
+    right: -2rem;
+    width: 36rem;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .steps li {
+    padding: 4rem 1.25rem 1.25rem;
+  }
+}

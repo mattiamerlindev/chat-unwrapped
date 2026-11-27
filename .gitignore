@@ -16,3 +16,8 @@ private/
 # Mood model and ONNX runtime, fetched by scripts/fetch-model.mjs
 public/models/
 public/ort/
+
+# Generated at build time by scripts/site-assets.ts
+public/og/
+public/icons/
+public/sitemap.xml

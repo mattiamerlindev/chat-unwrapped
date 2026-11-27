@@ -1,0 +1,23 @@
+# Chat Unwrapped
+
+> Chat Unwrapped turns a WhatsApp chat export into an animated, swipeable story of group chat stats and playful awards, then makes a 1080x1920 card to share. It is free, needs no account and runs entirely in the browser: the chat file is never uploaded.
+
+## How it works
+
+1. In WhatsApp, export a chat "without media". This produces a .txt file or a .zip containing one.
+2. Open https://chatunwrapped.com/ (English) or https://chatunwrapped.com/it/ (Italian) and choose or drop the file.
+3. The browser parses the export locally and plays the story: total messages, who talks the most, the busiest hour, day and streak, the group's most used words and swear words, reply times, conversations left on read, and awards such as Night Owl, Speed Replier and Ghost of the Group.
+4. At the end, the user can share or download an image with the highlights.
+
+## Details
+
+- Supported exports: Android, iPhone, WhatsApp Web and WhatsApp Desktop, in English and Italian, with 12- or 24-hour clocks.
+- Privacy: the site is static files only. A Content Security Policy limits network requests to the site's own origin, and there are no analytics or trackers.
+- Optional mood analysis: when the user opts in, a multilingual sentiment model (about 153 MB) is downloaded from the same site once and runs on the device.
+- Open source, MIT licensed.
+- Not affiliated with WhatsApp, Meta or Spotify.
+
+## Pages
+
+- [English](https://chatunwrapped.com/): how it works, what you get, how to export a chat, privacy, FAQ
+- [Italiano](https://chatunwrapped.com/it/): the same in Italian

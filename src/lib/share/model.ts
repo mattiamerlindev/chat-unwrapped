@@ -1,3 +1,4 @@
+import { SITE } from '../../../site.config';
 import { awardCopy, type AwardId } from '../awards';
 import {
   formatHour,
@@ -8,9 +9,6 @@ import {
   type Locale,
 } from '../i18n';
 import type { Analysis } from '../worker';
-
-/** Shown in the card footer. Replace with the public repository URL once it exists. */
-export const REPO_URL = 'groupchat-unwrapped';
 
 export const CARD_ROWS = 5;
 export const CARD_AWARDS = 4;
@@ -92,7 +90,7 @@ export function cardModel({ stats, awards, name }: Analysis, locale: Locale): Ca
     awards: AWARD_PRIORITY.flatMap((id) => awards.filter((a) => a.id === id))
       .slice(0, CARD_AWARDS)
       .map((a) => ({ title: awardCopy(a, locale).title, winner: a.author })),
-    footer: t('card.footer', { url: REPO_URL }),
+    footer: t('card.footer', { url: SITE.host }),
   };
 }
 

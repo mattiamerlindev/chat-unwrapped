@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { i18n, t, toggleLocale } from '../i18n/locale.svelte';
+  import { i18n, t } from '../i18n/locale.svelte';
   import { canShareFiles, cardFileName, cardModel, renderCard, shareOrDownload } from '../share';
   import type { Analysis } from '../worker';
   import { fit, splitChars, timeline } from './motion.svelte';
@@ -64,7 +64,6 @@
     </button>
     <button type="button" onclick={onreplay}>{t('outro.replay')}</button>
     <button type="button" onclick={onanother}>{t('outro.another')}</button>
-    <button type="button" class="link" onclick={toggleLocale}>{t('lang.switch')}</button>
   </div>
 </div>
 
@@ -101,13 +100,6 @@
   button:disabled {
     cursor: progress;
     opacity: 0.7;
-  }
-
-  .link {
-    padding-inline: 0;
-    border-color: transparent;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 
   button:focus-visible {
