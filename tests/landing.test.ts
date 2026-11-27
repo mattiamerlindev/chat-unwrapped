@@ -24,6 +24,12 @@ describe.each(pages)('landing $lang', (page) => {
     });
   });
 
+  it('carries the Search Console verification token', () => {
+    expect(head).toContain(
+      `<meta name="google-site-verification" content="${SITE.googleSiteVerification}" />`,
+    );
+  });
+
   it('declares canonical, hreflang alternates and x-default', () => {
     expect(head).toContain(`<link rel="canonical" href="${SITE.origin}${page.path}" />`);
     expect(head).toContain(`hreflang="en" href="${SITE.origin}/"`);

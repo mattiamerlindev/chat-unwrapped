@@ -6,4 +6,6 @@ export const SITE = {
   repo: 'https://github.com/mattiamerlindev/chat-unwrapped',
   author: { name: 'Mattia Merlin', url: 'https://mattiamerlin.com' },
   themeColor: '#3a1c71',
+  /** Google Search Console ownership token; public by design. */
+  googleSiteVerification: '_r5Ms_33IhRMFxUvKn7TekQQbTBK08PIH1KzGN5rnLY',
 } as const;

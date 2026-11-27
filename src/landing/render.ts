@@ -59,6 +59,7 @@ export function renderHead(l: Landing): string {
     <link rel="alternate" hreflang="it" href="${url(LANDINGS.it.path)}" />
     <link rel="alternate" hreflang="x-default" href="${url(LANDINGS.en.path)}" />
     <meta name="theme-color" content="${SITE.themeColor}" />
+    <meta name="google-site-verification" content="${SITE.googleSiteVerification}" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icons/icon-32.png" sizes="32x32" type="image/png" />
