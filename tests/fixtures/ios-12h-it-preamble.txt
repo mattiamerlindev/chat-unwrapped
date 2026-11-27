@@ -1,0 +1,12 @@
+I messaggi e le chiamate sono crittografati end-to-end. Nessuno al di fuori di questa chat, nemmeno WhatsApp, può leggerne o ascoltarne il contenuto.
+[6/8/26, 1:52:21 PM] Sara: Ci vediamo qui
+
+https://example.com/map
+[6/8/26, 1:57:30 PM] Tu: <messaggio vocale omesso>
+[7/13/26, 7:09:41 PM] Sara: <immagine omessa> Campo prenotato per martedì 14/7!
+[7/13/26, 7:10:00 PM] Sara: <immagine omessa>
+[7/13/26, 7:11:21 PM] Tu: perfetto
+[7/13/26, 7:12:00 PM] - [Chiamata]
+[7/13/26, 7:13:00 PM] Sara: <Messaggio album>
+[7/13/26, 7:13:01 PM] Sara: <immagine omessa>
+[7/13/26, 7:13:02 PM] Sara: <video omesso>

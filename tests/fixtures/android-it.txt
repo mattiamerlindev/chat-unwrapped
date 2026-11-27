@@ -1,0 +1,9 @@
+27.11.2026, 10:00 - I messaggi e le chiamate sono crittografati end-to-end. Solo le persone in questa chat possono leggerli, ascoltarli o condividerli.
+27.11.2026, 10:01 - Giulia ha creato il gruppo "Calcetto"
+27.11.2026, 10:02 - Giulia ha aggiunto Marco
+27.11.2026, 10:03 - Giulia: Chi c'è giovedì?
+27.11.2026, 10:04 - Marco: <Media omessi>
+27.11.2026, 10:05 - Marco: Questo messaggio è stato eliminato
+27.11.2026, 10:06 - Giulia: Hai eliminato questo messaggio
+27.11.2026, 10:07 - Giulia ha cambiato l'oggetto da "Calcetto" a "Calcetto: giovedì"
+27.11.2026, 10:08 - Marco è uscito

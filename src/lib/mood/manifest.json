@@ -1,0 +1,35 @@
+{
+  "model": "Xenova/distilbert-base-multilingual-cased-sentiments-student",
+  "revision": "9d9ac661fd7b0b48535a1fc99b20ae6947629e65",
+  "files": [
+    {
+      "path": "config.json",
+      "size": 757,
+      "sha256": "89c0158e3725d30d852258638c64057228ff93d676f2c3e22ac20025a89653c7"
+    },
+    {
+      "path": "tokenizer.json",
+      "size": 2919615,
+      "sha256": "a4a4fa4b10a2a40361529954532f10257fda53cb22177554a862bcc661b7e4d8"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size": 1440,
+      "sha256": "98732e4b2ce5619be1756f51eb32fd7fe56fd4060843fbd900cbe23cbce664c9"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size": 695,
+      "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+    },
+    {
+      "path": "onnx/model_quantized.onnx",
+      "size": 135953840,
+      "sha256": "9570fdd726d952dbaf559ba0b9f38a523554f08a8038d62d9263a90dcbb3cd3e"
+    }
+  ],
+  "runtime": [
+    { "path": "ort-wasm-simd-threaded.wasm", "size": 14264838 },
+    { "path": "ort-wasm-simd-threaded.mjs", "size": 24381 }
+  ]
+}

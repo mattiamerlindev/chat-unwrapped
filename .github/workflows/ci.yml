@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The opt-in mood model (~136 MB) is fetched by the prebuild step; reuse it across runs.
+      - uses: actions/cache@v4
+        with:
+          path: public/models
+          key: mood-model-${{ hashFiles('src/lib/mood/manifest.json') }}
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build

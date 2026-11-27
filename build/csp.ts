@@ -2,9 +2,10 @@ import type { Plugin } from 'vite';
 
 // Chat data must never leave the browser: no third-party origins, no outbound requests.
 // 'unsafe-inline' styles are required by Svelte transitions, which inject <style> elements.
+// 'wasm-unsafe-eval' lets the opt-in mood model compile its WebAssembly runtime; it allows no JS eval.
 export const CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",

@@ -5,6 +5,7 @@ A "year in review" story for WhatsApp group chats. The user drops a chat export,
 ## Non-negotiable principles
 
 - **100% client-side.** No backend, no API calls, no analytics, no telemetry, no external fonts or CDNs. Chat data never leaves the browser. Production builds ship a CSP with `connect-src 'self'`.
+- **Opt-in AI only.** The mood feature (Transformers.js sentiment model) is off by default, loads nothing until the user opts in, and serves the model and WebAssembly runtime from the app's own origin (`public/models/`, `public/ort/`, fetched by `scripts/fetch-model.mjs` from a pinned revision with SHA-256 checks). The CSP adds `'wasm-unsafe-eval'` for it and nothing else.
 - **Zero running cost.** Static hosting only (Vercel or GitHub Pages).
 - **Public repo quality.** Everything (code, comments, commits, docs) in English. Comments only where the *why* is not obvious. No dead code, no TODO dumps.
 - **Never commit real chats.** Fixtures are synthetic. `private/` is gitignored for local testing with real exports.
@@ -15,6 +16,7 @@ A "year in review" story for WhatsApp group chats. The user drops a chat export,
 - Vite + Svelte 5 (runes) + TypeScript (`strict: true`)
 - GSAP for in-slide choreography (split text, timelines, counters); Svelte transitions for slide-to-slide
 - fflate to unzip `.zip` exports in the browser
+- @huggingface/transformers for the opt-in mood model, loaded only in its own worker
 - Vitest for unit tests
 - ESLint + Prettier
 - Fonts self-hosted via `@fontsource/*`
@@ -31,6 +33,7 @@ src/
     stats/       # pure functions: ChatMessage[] -> stats objects
     awards/      # playful awards derived from stats
     worker/      # web worker running parser + stats off the main thread
+    mood/        # opt-in sentiment model: sampling, worker, per-member mood
     slides/      # one Svelte component per slide + shared slide primitives
     share/       # Canvas 2D renderer for the 1080x1920 PNG card
     i18n/        # en + it dictionaries, tiny t() helper, no library
@@ -55,7 +58,9 @@ The parser must auto-detect, never ask the user:
 - Multiline messages (continuation lines without a timestamp belong to the previous message)
 - System messages (no `Name:`): joins, leaves, encryption notice, subject changes; keep them typed, exclude from author stats
 - Media placeholders and deleted messages in at least English and Italian (`<Media omitted>`, `<Media omessi>`, `This message was deleted`, `Questo messaggio è stato eliminato`, `immagine omessa`, etc.)
-- `.zip` input: find the `.txt` inside (`_chat.txt` on iOS, `WhatsApp Chat with X.txt` / `Chat WhatsApp con X.txt` on Android)
+- iOS app quirks: system events come from the group or the actor with a U+200E-prefixed body, names wrapped in U+2068/U+2069, U+2060 between the letters of @mentions, `caption <allegato: 00000150-PHOTO-….jpg>` when media is included, a trailing `<Questo messaggio è stato modificato>` / `<This message was edited>` on edited messages (stripped), multi-line `SONDAGGIO:` / `POLL:` polls (kind `poll`)
+- WhatsApp Web: iOS-style bracketed lines without U+200E, an untimestamped encryption notice as the first line, the exporting user labelled `Tu` / `You`, placeholders like `<messaggio vocale omesso>` or `<immagine omessa> caption`, calls as `[date] - [Chiamata]`, albums as a `<Messaggio album>` line followed by one placeholder per item
+- `.zip` input: find the `.txt` inside (`_chat.txt` on iOS, `WhatsApp Chat with X.txt` / `Chat WhatsApp con X.txt` on Android, `chat.txt` next to a `chat.md` from WhatsApp Web)
 
 Every format has a fixture and tests. Unknown format = clear error message, never a silent empty result.
 

@@ -1,0 +1,15 @@
+14/01/26, 09:15 - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them. Learn more.
+14/01/26, 09:15 - Alice created group "Weekend Crew"
+14/01/26, 09:16 - Alice added Bob
+14/01/26, 09:17 - Alice: Hi everyone!
+14/01/26, 09:20 - Bob: Hey: what's the plan?
+This is a second line
+
+and a third one after a blank line
+14/01/26, 09:21 - Alice: <Media omitted>
+14/01/26, 09:22 - Bob: This message was deleted
+14/01/26, 09:23 - Alice: You deleted this message
+15/01/26, 18:40 - Alice changed the subject from "Weekend Crew" to "Trip: Rome"
+15/01/26, 18:41 - Carol joined using this group's invite link
+15/01/26, 18:42 - Carol: Ciao 👋
+16/01/26, 23:59 - Bob left

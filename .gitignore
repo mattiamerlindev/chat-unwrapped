@@ -8,3 +8,11 @@ dist/
 
 # Real chat exports for local testing only. Never commit.
 private/
+
+# Local tooling caches
+.impeccable/
+.playwright-mcp/
+
+# Mood model and ONNX runtime, fetched by scripts/fetch-model.mjs
+public/models/
+public/ort/

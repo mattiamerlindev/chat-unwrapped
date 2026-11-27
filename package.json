@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "description": "A year-in-review story for WhatsApp group chats, fully client-side.",
   "scripts": {
+    "fetch-model": "node scripts/fetch-model.mjs",
+    "predev": "npm run fetch-model",
     "dev": "vite",
+    "prebuild": "npm run fetch-model",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -29,5 +32,11 @@
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   },
-  "private": true
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@huggingface/transformers": "^4.3.2",
+    "fflate": "^0.8.3",
+    "gsap": "^3.15.1"
+  }
 }

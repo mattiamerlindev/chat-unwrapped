@@ -2,3 +2,6 @@ dist/
 private/
 package-lock.json
 CLAUDE.md
+.agents/
+.claude/
+skills-lock.json
